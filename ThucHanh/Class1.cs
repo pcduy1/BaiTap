@@ -1,3 +1,8 @@
+﻿using Autodesk.Revit.DB;
+using Autodesk.Revit.UI;
+using System.Text;
+
+namespace ThucHanh
 ﻿using System.Collections.Generic;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
@@ -9,6 +14,16 @@ namespace BaiTap
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             UIDocument uidoc = commandData.Application.ActiveUIDocument;
+            XYZ point1 = uidoc.Selection.PickPoint();
+            XYZ point2 = uidoc.Selection.PickPoint();
+            XYZ point3 = uidoc.Selection.PickPoint();
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(point1.ToString());
+            sb.AppendLine(point2.ToString());
+            sb.AppendLine(point3.ToString());
+
+            TaskDialog.Show("Revit", "Bạn đã lựa chọn các điểm points:\n" + sb.ToString());
             ICollection<ElementId> selectedIds = uidoc.Selection.GetElementIds();
             Autodesk.Revit.UI.TaskDialog.Show("Revit", "Số lượng đối tượng được chọn: " + selectedIds.Count.ToString());
             ICollection<ElementId> selectedWallIds = new List<ElementId>();
